@@ -1,0 +1,46 @@
+body {
+    font-family: Arial;
+    margin: 40px;
+}
+
+
+header{
+    width: 100vw;
+    height: 5rem;
+    display: flex;
+    justify-content: center;
+    background-color: #A47864;
+    color: white;
+    margin: -40px 0rem 40px -40px;
+}
+
+
+button {
+    padding: 7px 10px;
+    font-size: 14px;
+    border-radius: 0.3rem;
+    border: none;
+    color: white;
+    background-color: #584b8b;
+}
+
+button:hover{
+    transition: 0.4s;
+    background-color: green;
+    scale: 1.05;
+}
+
+
+.ok {
+    color: green;
+    font-weight: bold;
+}
+
+.bad {
+    color: red;
+    font-weight: bold;
+}
+
+ul {
+    margin-top: 10px;
+}

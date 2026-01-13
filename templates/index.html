@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Quality Checker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+    <h2>📸 Image Quality Assessment System</h2>
+</header>
+<input type="file" id="imageInput" accept="image/*" capture="environment">
+<br><br>
+
+<button onclick="checkImage()">Check Image</button>
+
+<div id="output"></div>
+
+<script>
+function checkImage() {
+    let file = document.getElementById("imageInput").files[0];
+    if (!file) {
+        alert("Please select or capture an image");
+        return;
+    }
+
+    let formData = new FormData();
+    formData.append("image", file);
+
+    document.getElementById("output").innerHTML = "⏳ Analyzing image...";
+
+    fetch("/analyze", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        let html = "";
+        if (data.success) {
+            html += "<p class='ok'>✅ Image Accepted</p>";
+        } else {
+            html += "<p class='bad'>❌ Image Not Accepted</p><ul>";
+            data.feedback.forEach(f => {
+                html += "<li>" + f + "</li>";
+            });
+            html += "</ul><p>🔄 Please retake the image</p>";
+        }
+        document.getElementById("output").innerHTML = html;
+    });
+}
+</script>
+
+</body>
+</html>
